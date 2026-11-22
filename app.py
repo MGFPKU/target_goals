@@ -84,7 +84,7 @@ app_ui = ui.page_fluid(
     ui.include_js(Path(__file__).parent / "www" / "iframe-height.js"),
     ui.tags.footer(
         ui.tags.a(
-            "京ICP备2026080251号",
+            "京ICP备2026080251号-1",
             href="https://beian.miit.gov.cn/",
             target="_blank",
             style="text-decoration: none; color: #888;",

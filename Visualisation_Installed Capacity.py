@@ -4,6 +4,7 @@ from matplotlib.gridspec import GridSpec
 from matplotlib.patches import Patch
 
 from i18n import i18n
+from realised_data import INSTALLED_CAPACITY_REALISED
 
 
 TARGET_DATA = {
@@ -32,24 +33,8 @@ TARGET_DATA = {
     },
 }
 
-ACHIEVED_DATA = {
-    2015: {
-        "thermal": 990,
-        "hydro": 319,
-        "wind": 129,
-        "solar": 43,
-        "nuclear": 26,
-        "pumped storage": 23,
-    },
-    2020: {
-        "thermal": 1245,
-        "hydro": 370,
-        "wind": 281,
-        "solar": 253,
-        "nuclear": 50,
-        "pumped storage": 31,
-    },
-}
+# Realised values live in realised_data.py
+ACHIEVED_DATA = INSTALLED_CAPACITY_REALISED
 
 TARGET_ORDER = [
     "thermal",
@@ -76,7 +61,7 @@ COLOR_MAP = {
 }
 
 TARGET_POS = {2015: 0, 2020: 2, 2030: 4.2, 2035: 5.8}
-ACHIEVED_POS = {2015: 0.7, 2020: 2.7}
+ACHIEVED_POS = {2015: 0.7, 2020: 2.7, 2025: 3.4}
 
 # Thermal intentionally excluded from the achievement-gap panels
 OVERLAP_TECH = ["nuclear", "hydro", "wind", "solar", "pumped storage"]
@@ -186,11 +171,12 @@ def make_installed_capacity_plot():
     x_ticks = [
         (TARGET_POS[2015] + ACHIEVED_POS[2015]) / 2,
         (TARGET_POS[2020] + ACHIEVED_POS[2020]) / 2,
+        ACHIEVED_POS[2025],
         TARGET_POS[2030],
         TARGET_POS[2035],
     ]
     ax_main.set_xticks(x_ticks)
-    ax_main.set_xticklabels(["2015", "2020", "2030", "2035"])
+    ax_main.set_xticklabels(["2015", "2020", "2025", "2030", "2035"])
 
     max_target = max(sum(values.values()) for values in TARGET_DATA.values())
     max_achieved = max(sum(values.values()) for values in ACHIEVED_DATA.values())

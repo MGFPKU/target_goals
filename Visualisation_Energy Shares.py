@@ -9,6 +9,7 @@ from matplotlib.legend_handler import HandlerPatch
 from matplotlib.ticker import MultipleLocator
 
 from i18n import i18n, get_font_family
+from realised_data import ENERGY_SHARES_REALISED
 
 
 # ------------------------------------------------------------
@@ -89,70 +90,12 @@ for fuel in df["Fuel"].unique():
 
 
 # ------------------------------------------------------------
-# 2. Realised data
+# 2. Realised data (values live in realised_data.py)
 # ------------------------------------------------------------
 
-actual_data = {
-    "Year": [
-        2025,
-        2024,
-        2023,
-        2022,
-        2021,
-        2020,
-        2019,
-        2018,
-        2017,
-        2016,
-        2015,
-        2010,
-    ],
-    "Coal": [
-        np.nan,
-        53.2,
-        54.8,
-        56.0,
-        55.9,
-        56.9,
-        57.7,
-        59.0,
-        60.6,
-        62.2,
-        63.8,
-        69.2,
-    ],
-    "Gas": [
-        np.nan,
-        8.8,
-        8.5,
-        8.4,
-        8.8,
-        8.4,
-        8.0,
-        7.6,
-        6.9,
-        6.1,
-        5.8,
-        4.0,
-    ],
-    "Non-fossil": [
-        21.7,
-        19.8,
-        17.9,
-        17.6,
-        16.7,
-        15.9,
-        15.3,
-        14.5,
-        13.6,
-        13.0,
-        12.0,
-        9.4,
-    ],
-}
-
-
-df_actual = pd.DataFrame(actual_data).sort_values("Year").reset_index(drop=True)
+df_actual = (
+    pd.DataFrame(ENERGY_SHARES_REALISED).sort_values("Year").reset_index(drop=True)
+)
 
 
 # ------------------------------------------------------------

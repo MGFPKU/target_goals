@@ -4,19 +4,19 @@ import pandas as pd
 from matplotlib.lines import Line2D
 
 from i18n import get_font_family, i18n
+from realised_data import CARBON_INTENSITY_REALISED
 
+
+YEARS = list(range(2010, 2027))
 
 data = pd.DataFrame(
     {
-        "year": list(range(2010, 2027)),
+        "year": YEARS,
         "target": [
             np.nan, -3.5, -3.5, np.nan, -4.0, -3.1, -3.9, np.nan, -3.9,
             -3.6, np.nan, np.nan, np.nan, np.nan, -3.9, np.nan, -3.8,
         ],
-        "realised": [
-            np.nan, np.nan, np.nan, -4.3, -6.1, -6.0, -6.6, -5.1, -4.0,
-            -4.1, -1.0, -3.8, -0.8, -0.0, -3.4, -5.0, np.nan,
-        ],
+        "realised": [CARBON_INTENSITY_REALISED.get(year, np.nan) for year in YEARS],
     }
 )
 

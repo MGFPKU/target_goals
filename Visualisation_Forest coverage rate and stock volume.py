@@ -2,6 +2,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from i18n import i18n
+from realised_data import FOREST_COVERAGE_REALISED, FOREST_STOCK_REALISED
 
 plt.rcParams.update(
     {
@@ -32,12 +33,8 @@ COVERAGE_TARGET_POINTS = [
     {"year": 2035, "value": 26.00, "label": "26.00"},
 ]
 
-COVERAGE_ACHIEVED_POINTS = [
-    {"year": 2010, "value": 20.36, "label": "20.36"},
-    {"year": 2015, "value": 21.66, "label": "21.66"},
-    {"year": 2020, "value": 23.04, "label": "23.04"},
-    {"year": 2025, "value": 25.09, "label": "25.09"},
-]
+# Realised values live in realised_data.py
+COVERAGE_ACHIEVED_POINTS = FOREST_COVERAGE_REALISED
 
 STOCK_TARGET_POINTS = [
     {"year": 2015, "value": 14.3, "label": "14.3"},
@@ -47,11 +44,8 @@ STOCK_TARGET_POINTS = [
     {"year": 2035, "value": 24.0, "label": "24.0"},
 ]
 
-STOCK_ACHIEVED_POINTS = [
-    {"year": 2015, "value": 15.10, "label": "15.10"},
-    {"year": 2020, "value": 17.56, "label": "17.56"},
-    {"year": 2025, "value": 20.99, "label": "20.99"},
-]
+# Realised values live in realised_data.py
+STOCK_ACHIEVED_POINTS = FOREST_STOCK_REALISED
 
 TARGET_COLOR = "#2F6B58"
 ACHIEVED_COLOR = "#405A79"

@@ -31,7 +31,7 @@ English / 中文 bilingual. The URL query parameter `?lang=CN` switches to Chine
 
 ## Plot modules
 
-Each tab corresponds to a self-contained `Visualisation_*.py` script. All data is hardcoded in the source files — there are no external CSV or JSON data files. Every script exports a parameterless `make_*_plot()` function that returns a `matplotlib.figure.Figure`:
+Each tab corresponds to a self-contained `Visualisation_*.py` script. Targets are hardcoded in each script; realised values are centralized in `realised_data.py` with per-block source and last-updated annotations (see the annual screening workflow in AGENT.md). There are no external CSV or JSON data files. Every script exports a parameterless `make_*_plot()` function that returns a `matplotlib.figure.Figure`:
 
 | Tab                      | Script                                                  |
 | ------------------------ | ------------------------------------------------------- |
@@ -56,6 +56,7 @@ target_goals/
 │   ├── NotoSansCJKsc-Regular.ttf   # Bundled CJK font (16 MB)
 │   └── OFL.txt                     # Font licence
 ├── Visualisation_*.py      # Five plot modules (see table above)
+├── realised_data.py        # Realised values for all plots, with sources + last-updated
 ├── requirements.txt
 ├── pyproject.toml
 └── .env                    # LANGUAGE setting (gitignored)

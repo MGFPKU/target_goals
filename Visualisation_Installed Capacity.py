@@ -64,8 +64,8 @@ COLOR_MAP = {
     "wind": "#2A5F4A",  # logo green
     "solar": "#6E8B4E",  # muted olive-green
     "wind+solar": "#A7C8A0",  # pale green
-    "pumped storage": "#BFD3CF",  # pale teal-gray
-    "new energy storage": "#7FB7A3",  # soft green-teal
+    "pumped storage": "#E3C047",  # muted yellow
+    "new energy storage": "#D97B29",  # muted orange
 }
 
 TARGET_POS = {2015: 0, 2020: 2.4, 2025: 4.8, 2030: 7.2, 2035: 9.6}

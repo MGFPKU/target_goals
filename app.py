@@ -169,7 +169,7 @@ def server(input, output, session):
                 ),
                 ui.div(
                     ui.p(
-                        i18n("Note: Installed capacity refers to the total power output of all power generation units at rated conditions. Coal- and gas-fired capacity targets are combined as a thermal power target for comparison with realised data. Hydro is shown as regular hydro, excluding pumped storage, which is listed separately. The 14th Five-Year Plan set no official 2025 capacity targets for coal-fired, gas-fired, wind, or solar power.")
+                        i18n("Note: Installed capacity refers to the total power output of all power generation units at rated conditions. Coal- and gas-fired capacity targets are combined as a thermal power target for comparison with realised data. Hydro is shown as regular hydro, excluding pumped storage, which is listed separately. No official policy document sets 2025 capacity targets for coal-fired, gas-fired, wind, or solar power.")
                     ),
                     ui.p(
                         i18n("Source: Target data is from the Target Tracker; the realized data is from the National Energy Administration and China Electricity Council.")

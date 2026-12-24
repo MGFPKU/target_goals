@@ -249,14 +249,6 @@ def make_installed_capacity_plot():
     _draw_diff_panel(ax_diff_2020, 2020)
     _draw_diff_panel(ax_diff_2025, 2025)
 
-    ax_main.set_title(
-        i18n(
-            "Installed capacity targets, realized values, and achievement gaps for major power technologies"
-        ),
-        loc="left",
-        fontweight="bold",
-    )
-
     return fig
 
 

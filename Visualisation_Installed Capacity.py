@@ -251,7 +251,7 @@ def make_installed_capacity_plot():
 
     ax_main.set_title(
         i18n(
-            "Installed capacity targets, realized values, and\nachievement gaps for major power technologies"
+            "Installed capacity targets, realized values, and achievement gaps for major power technologies"
         ),
         loc="left",
         fontweight="bold",

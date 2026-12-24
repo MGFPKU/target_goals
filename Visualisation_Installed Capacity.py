@@ -240,7 +240,6 @@ def make_installed_capacity_plot():
         handles=legend_items,
         frameon=False,
         ncol=4,
-        title=i18n("Technology"),
         loc="lower center",
         bbox_to_anchor=(0.5, 0.015),
         bbox_transform=fig.transFigure,

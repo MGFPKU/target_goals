@@ -1,6 +1,5 @@
 import matplotlib as mpl
 import matplotlib.pyplot as plt
-from matplotlib.gridspec import GridSpec
 from matplotlib.patches import Patch
 
 from i18n import i18n
@@ -97,6 +96,17 @@ def _setup_diff_panel(axis, year):
 
 
 def _draw_diff_panel(axis, year):
+    diffs = [
+        ACHIEVED_DATA[year][tech] - TARGET_DATA[year][tech]
+        for tech in OVERLAP_TECH
+        if tech in TARGET_DATA[year]
+    ]
+    neg = min(0.0, min(diffs))
+    pos = max(0.0, max(diffs))
+    span = max(pos - neg, 1.0)
+    axis.set_ylim(neg - 0.15 * span, pos + 0.2 * span)
+    text_lift = 0.05 * span
+
     for idx, tech in enumerate(OVERLAP_TECH):
         if tech in TARGET_DATA[year]:
             axis.bar(
@@ -108,7 +118,7 @@ def _draw_diff_panel(axis, year):
             )
         else:
             axis.text(
-                idx, 0, i18n("No target"), ha="center", va="bottom",
+                idx, text_lift, i18n("No target"), ha="center", va="bottom",
                 fontsize=8.5, color="#666666",
             )
     _setup_diff_panel(axis, year)
@@ -116,13 +126,12 @@ def _draw_diff_panel(axis, year):
 
 def make_installed_capacity_plot():
     fig = plt.figure(figsize=(15, 12), constrained_layout=True)
-    grid = GridSpec(
+    fig.set_constrained_layout_pads(w_pad=0.4, h_pad=0.35)
+    grid = fig.add_gridspec(
         3,
         2,
         width_ratios=[2.5, 1.5],
         height_ratios=[1, 1, 1],
-        wspace=0.25,
-        hspace=0.35,
     )
 
     ax_main = fig.add_subplot(grid[:, 0])
@@ -222,12 +231,12 @@ def make_installed_capacity_plot():
         )
         for technology in legend_order
     ]
-    ax_main.legend(
+    fig.legend(
         handles=legend_items,
         frameon=False,
-        ncol=2,
+        ncol=4,
         title=i18n("Technology"),
-        loc="upper left",
+        loc="outside lower center",
     )
 
     _draw_diff_panel(ax_diff_2015, 2015)

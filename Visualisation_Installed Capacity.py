@@ -24,6 +24,13 @@ TARGET_DATA = {
         "nuclear": 58,
         "pumped storage": 40,
     },
+    2025: {
+        # 14th FYP Modern Energy System Plan: hydro is regular hydro
+        # (excl. pumped storage); no official 2025 targets for thermal/wind/solar
+        "hydro": 380,
+        "nuclear": 70,
+        "pumped storage": 62,
+    },
     2030: {
         "wind+solar": 1200,
         "new energy storage": 120,
@@ -60,8 +67,8 @@ COLOR_MAP = {
     "new energy storage": "#7FB7A3",  # soft green-teal
 }
 
-TARGET_POS = {2015: 0, 2020: 2, 2030: 4.2, 2035: 5.8}
-ACHIEVED_POS = {2015: 0.7, 2020: 2.7, 2025: 3.4}
+TARGET_POS = {2015: 0, 2020: 2, 2025: 3.3, 2030: 4.8, 2035: 6.2}
+ACHIEVED_POS = {2015: 0.7, 2020: 2.7, 2025: 4.0}
 
 # Thermal intentionally excluded from the achievement-gap panels
 OVERLAP_TECH = ["nuclear", "hydro", "wind", "solar", "pumped storage"]
@@ -171,7 +178,7 @@ def make_installed_capacity_plot():
     x_ticks = [
         (TARGET_POS[2015] + ACHIEVED_POS[2015]) / 2,
         (TARGET_POS[2020] + ACHIEVED_POS[2020]) / 2,
-        ACHIEVED_POS[2025],
+        (TARGET_POS[2025] + ACHIEVED_POS[2025]) / 2,
         TARGET_POS[2030],
         TARGET_POS[2035],
     ]

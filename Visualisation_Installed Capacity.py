@@ -74,19 +74,7 @@ ACHIEVED_POS = {2015: 0.7, 2020: 2.7, 2025: 4.0}
 OVERLAP_TECH = ["nuclear", "hydro", "wind", "solar", "pumped storage"]
 
 
-def _draw_diff_panel(axis, year):
-    differences = [
-        ACHIEVED_DATA[year][tech] - TARGET_DATA[year][tech] for tech in OVERLAP_TECH
-    ]
-    bar_colors = [COLOR_MAP[tech] for tech in OVERLAP_TECH]
-
-    axis.bar(
-        range(len(OVERLAP_TECH)),
-        differences,
-        color=bar_colors,
-        edgecolor="black",
-        linewidth=0.8,
-    )
+def _setup_diff_panel(axis, year):
     axis.axhline(0, color="black", linewidth=0.8)
     axis.set_title(
         i18n("Target achievement gap ({})", year), loc="left", fontweight="bold"
@@ -106,15 +94,62 @@ def _draw_diff_panel(axis, year):
     )
 
 
+def _draw_diff_panel(axis, year):
+    differences = [
+        ACHIEVED_DATA[year][tech] - TARGET_DATA[year][tech] for tech in OVERLAP_TECH
+    ]
+    bar_colors = [COLOR_MAP[tech] for tech in OVERLAP_TECH]
+
+    axis.bar(
+        range(len(OVERLAP_TECH)),
+        differences,
+        color=bar_colors,
+        edgecolor="black",
+        linewidth=0.8,
+    )
+    _setup_diff_panel(axis, year)
+
+
+def _draw_diff_panel_2025(axis):
+    # 2025 targets exist only for nuclear, regular hydro, and pumped storage.
+    # Realized hydro (CEC total) includes pumped storage, so regular hydro is
+    # derived by subtracting it to match the target scope.
+    regular_hydro = ACHIEVED_DATA[2025]["hydro"] - ACHIEVED_DATA[2025]["pumped storage"]
+    differences = {
+        "nuclear": ACHIEVED_DATA[2025]["nuclear"] - TARGET_DATA[2025]["nuclear"],
+        "hydro": regular_hydro - TARGET_DATA[2025]["hydro"],
+        "pumped storage": ACHIEVED_DATA[2025]["pumped storage"]
+        - TARGET_DATA[2025]["pumped storage"],
+    }
+    for tech, diff in differences.items():
+        idx = OVERLAP_TECH.index(tech)
+        axis.bar(
+            idx, diff, color=COLOR_MAP[tech], edgecolor="black", linewidth=0.8
+        )
+    for tech in ("wind", "solar"):
+        idx = OVERLAP_TECH.index(tech)
+        axis.text(
+            idx, 0, i18n("No target"), ha="center", va="bottom",
+            fontsize=8.5, color="#666666",
+        )
+    _setup_diff_panel(axis, 2025)
+
+
 def make_installed_capacity_plot():
-    fig = plt.figure(figsize=(14, 10))
+    fig = plt.figure(figsize=(14, 13))
     grid = GridSpec(
-        2, 2, width_ratios=[2.5, 1.5], height_ratios=[1, 1], wspace=0.30, hspace=0.32
+        3,
+        2,
+        width_ratios=[2.5, 1.5],
+        height_ratios=[1, 1, 1],
+        wspace=0.30,
+        hspace=0.32,
     )
 
     ax_main = fig.add_subplot(grid[:, 0])
     ax_diff_2015 = fig.add_subplot(grid[0, 1])
     ax_diff_2020 = fig.add_subplot(grid[1, 1])
+    ax_diff_2025 = fig.add_subplot(grid[2, 1])
 
     width = 0.58
     target_edge = "#666666"
@@ -218,6 +253,7 @@ def make_installed_capacity_plot():
 
     _draw_diff_panel(ax_diff_2015, 2015)
     _draw_diff_panel(ax_diff_2020, 2020)
+    _draw_diff_panel_2025(ax_diff_2025)
 
     ax_main.set_title(
         i18n(
@@ -227,7 +263,18 @@ def make_installed_capacity_plot():
         fontweight="bold",
     )
 
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.055, 1, 1))
+    fig.text(
+        0.5,
+        0.022,
+        i18n(
+            "Note: Wind and solar power had no official 2025 capacity targets under the 14th Five-Year Plan.\nRealized hydro is shown excluding pumped storage (66 GW) to match the target scope."
+        ),
+        ha="center",
+        va="bottom",
+        fontsize=8.3,
+        color="#555555",
+    )
     return fig
 
 

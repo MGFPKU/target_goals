@@ -125,13 +125,18 @@ def _draw_diff_panel(axis, year):
 
 
 def make_installed_capacity_plot():
-    fig = plt.figure(figsize=(15, 12), constrained_layout=True)
-    fig.set_constrained_layout_pads(w_pad=0.4, h_pad=0.35)
+    fig = plt.figure(figsize=(15, 12))
     grid = fig.add_gridspec(
         3,
         2,
         width_ratios=[2.5, 1.5],
         height_ratios=[1, 1, 1],
+        left=0.075,
+        right=0.94,
+        top=0.90,
+        bottom=0.12,
+        wspace=0.3,
+        hspace=0.45,
     )
 
     ax_main = fig.add_subplot(grid[:, 0])
@@ -236,7 +241,9 @@ def make_installed_capacity_plot():
         frameon=False,
         ncol=4,
         title=i18n("Technology"),
-        loc="outside lower center",
+        loc="lower center",
+        bbox_to_anchor=(0.5, 0.015),
+        bbox_transform=fig.transFigure,
     )
 
     _draw_diff_panel(ax_diff_2015, 2015)

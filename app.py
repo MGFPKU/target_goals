@@ -164,7 +164,7 @@ def server(input, output, session):
             ui.nav_panel(
                 i18n("Installed power generation capacity"),
                 ui.div(
-                    ui.output_plot("installed_capacity_plot", width="1000px", height="620px"),
+                    ui.output_plot("installed_capacity_plot", width="1000px", height="800px"),
                     class_="plot-shell",
                 ),
                 ui.div(

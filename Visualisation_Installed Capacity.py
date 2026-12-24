@@ -69,8 +69,8 @@ COLOR_MAP = {
     "new energy storage": "#7FB7A3",  # soft green-teal
 }
 
-TARGET_POS = {2015: 0, 2020: 2, 2025: 3.3, 2030: 4.8, 2035: 6.2}
-ACHIEVED_POS = {2015: 0.7, 2020: 2.7, 2025: 4.0}
+TARGET_POS = {2015: 0, 2020: 2.4, 2025: 4.8, 2030: 7.2, 2035: 9.6}
+ACHIEVED_POS = {2015: 0.84, 2020: 3.24, 2025: 5.64}
 
 # Thermal intentionally excluded from the achievement-gap panels
 OVERLAP_TECH = ["nuclear", "hydro", "wind", "solar", "pumped storage"]
@@ -115,14 +115,14 @@ def _draw_diff_panel(axis, year):
 
 
 def make_installed_capacity_plot():
-    fig = plt.figure(figsize=(14, 13))
+    fig = plt.figure(figsize=(15, 12), constrained_layout=True)
     grid = GridSpec(
         3,
         2,
         width_ratios=[2.5, 1.5],
         height_ratios=[1, 1, 1],
-        wspace=0.30,
-        hspace=0.32,
+        wspace=0.25,
+        hspace=0.35,
     )
 
     ax_main = fig.add_subplot(grid[:, 0])
@@ -130,7 +130,7 @@ def make_installed_capacity_plot():
     ax_diff_2020 = fig.add_subplot(grid[1, 1])
     ax_diff_2025 = fig.add_subplot(grid[2, 1])
 
-    width = 0.58
+    width = 0.62
     target_edge = "#666666"
     achieved_edge = "#000000"
     line_width = 0.9
@@ -242,18 +242,6 @@ def make_installed_capacity_plot():
         fontweight="bold",
     )
 
-    fig.tight_layout(rect=(0, 0.055, 1, 1))
-    fig.text(
-        0.5,
-        0.022,
-        i18n(
-            "Note: Wind and solar power had no official 2025 capacity targets under the 14th Five-Year Plan.\nHydro is shown as regular hydro, excluding pumped storage, which is listed separately."
-        ),
-        ha="center",
-        va="bottom",
-        fontsize=8.3,
-        color="#555555",
-    )
     return fig
 
 

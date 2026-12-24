@@ -60,7 +60,7 @@ ACHIEVED_ORDER = ["thermal", "nuclear", "hydro", "wind", "solar", "pumped storag
 COLOR_MAP = {
     "thermal": "#7A7A7A",  # mid gray
     "nuclear": "#8E1B11",  # logo red
-    "hydro": "#4C6F6A",  # muted blue-green, brand-adjacent
+    "hydro": "#2E6FB8",  # blue, distinct from the teal/green storage colors
     "wind": "#2A5F4A",  # logo green
     "solar": "#6E8B4E",  # muted olive-green
     "wind+solar": "#A7C8A0",  # pale green

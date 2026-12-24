@@ -124,14 +124,14 @@ ENERGY_SHARES_REALISED = {
 # Installed capacity (GW), year-end — realised
 # Source: NEA 2025 national power statistics (全口径); CEC for 2015/2020
 # Last updated: 2026-12-24 — values through 2025
-# Note: hydro includes pumped storage as NEA/CEC report it; pumped is also
-#       listed separately, matching the 2015/2020 convention (stacked totals
-#       therefore double-count pumped storage).
+# Note: hydro is regular hydro (excl. pumped storage); pumped storage is
+#       listed separately. Derived from NEA/CEC hydro totals by subtracting
+#       their pumped-storage figures.
 # ---------------------------------------------------------------------------
 INSTALLED_CAPACITY_REALISED = {
     2015: {
         "thermal": 990,
-        "hydro": 319,
+        "hydro": 296,
         "wind": 129,
         "solar": 43,
         "nuclear": 26,
@@ -139,7 +139,7 @@ INSTALLED_CAPACITY_REALISED = {
     },
     2020: {
         "thermal": 1245,
-        "hydro": 370,
+        "hydro": 339,
         "wind": 281,
         "solar": 253,
         "nuclear": 50,
@@ -147,7 +147,7 @@ INSTALLED_CAPACITY_REALISED = {
     },
     2025: {
         "thermal": 1539,
-        "hydro": 448,
+        "hydro": 382,
         "wind": 640,
         "solar": 1202,
         "nuclear": 62,

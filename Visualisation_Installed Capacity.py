@@ -7,10 +7,12 @@ from i18n import i18n
 from realised_data import INSTALLED_CAPACITY_REALISED
 
 
+# Hydro is regular hydro (excl. pumped storage) across all years;
+# pumped storage is listed separately.
 TARGET_DATA = {
     2015: {
         "thermal": 960 + 56,
-        "hydro": 290,
+        "hydro": 260,
         "wind": 100,
         "solar": 35,
         "nuclear": 40,
@@ -25,8 +27,8 @@ TARGET_DATA = {
         "pumped storage": 40,
     },
     2025: {
-        # 14th FYP Modern Energy System Plan: hydro is regular hydro
-        # (excl. pumped storage); no official 2025 targets for thermal/wind/solar
+        # 14th FYP Modern Energy System Plan; no official 2025 targets
+        # for thermal/wind/solar
         "hydro": 380,
         "nuclear": 70,
         "pumped storage": 62,
@@ -95,44 +97,21 @@ def _setup_diff_panel(axis, year):
 
 
 def _draw_diff_panel(axis, year):
-    differences = [
-        ACHIEVED_DATA[year][tech] - TARGET_DATA[year][tech] for tech in OVERLAP_TECH
-    ]
-    bar_colors = [COLOR_MAP[tech] for tech in OVERLAP_TECH]
-
-    axis.bar(
-        range(len(OVERLAP_TECH)),
-        differences,
-        color=bar_colors,
-        edgecolor="black",
-        linewidth=0.8,
-    )
+    for idx, tech in enumerate(OVERLAP_TECH):
+        if tech in TARGET_DATA[year]:
+            axis.bar(
+                idx,
+                ACHIEVED_DATA[year][tech] - TARGET_DATA[year][tech],
+                color=COLOR_MAP[tech],
+                edgecolor="black",
+                linewidth=0.8,
+            )
+        else:
+            axis.text(
+                idx, 0, i18n("No target"), ha="center", va="bottom",
+                fontsize=8.5, color="#666666",
+            )
     _setup_diff_panel(axis, year)
-
-
-def _draw_diff_panel_2025(axis):
-    # 2025 targets exist only for nuclear, regular hydro, and pumped storage.
-    # Realized hydro (CEC total) includes pumped storage, so regular hydro is
-    # derived by subtracting it to match the target scope.
-    regular_hydro = ACHIEVED_DATA[2025]["hydro"] - ACHIEVED_DATA[2025]["pumped storage"]
-    differences = {
-        "nuclear": ACHIEVED_DATA[2025]["nuclear"] - TARGET_DATA[2025]["nuclear"],
-        "hydro": regular_hydro - TARGET_DATA[2025]["hydro"],
-        "pumped storage": ACHIEVED_DATA[2025]["pumped storage"]
-        - TARGET_DATA[2025]["pumped storage"],
-    }
-    for tech, diff in differences.items():
-        idx = OVERLAP_TECH.index(tech)
-        axis.bar(
-            idx, diff, color=COLOR_MAP[tech], edgecolor="black", linewidth=0.8
-        )
-    for tech in ("wind", "solar"):
-        idx = OVERLAP_TECH.index(tech)
-        axis.text(
-            idx, 0, i18n("No target"), ha="center", va="bottom",
-            fontsize=8.5, color="#666666",
-        )
-    _setup_diff_panel(axis, 2025)
 
 
 def make_installed_capacity_plot():
@@ -253,7 +232,7 @@ def make_installed_capacity_plot():
 
     _draw_diff_panel(ax_diff_2015, 2015)
     _draw_diff_panel(ax_diff_2020, 2020)
-    _draw_diff_panel_2025(ax_diff_2025)
+    _draw_diff_panel(ax_diff_2025, 2025)
 
     ax_main.set_title(
         i18n(
@@ -268,7 +247,7 @@ def make_installed_capacity_plot():
         0.5,
         0.022,
         i18n(
-            "Note: Wind and solar power had no official 2025 capacity targets under the 14th Five-Year Plan.\nRealized hydro is shown excluding pumped storage (66 GW) to match the target scope."
+            "Note: Wind and solar power had no official 2025 capacity targets under the 14th Five-Year Plan.\nHydro is shown as regular hydro, excluding pumped storage, which is listed separately."
         ),
         ha="center",
         va="bottom",

@@ -22,10 +22,10 @@ make_carbon_intensity_plot = _load_plot_builder(
     "Visualisation_Annual Carbon Intensity Reductions.py",
     "make_carbon_intensity_plot",
 )
-make_energy_intensity_plot = _load_plot_builder(
-    "annual_energy_intensity_viz",
-    "Visualisation_Annual Energy Intensity Reductions.py",
-    "make_energy_intensity_plot",
+make_energy_intensity_plotly = _load_plot_builder(
+    "annual_energy_intensity_viz_plotly",
+    "Visualisation_Energy Intensity Plotly.py",
+    "make_energy_intensity_plotly",
 )
 make_energy_mix_shares_plot = _load_plot_builder(
     "energy_shares_viz",
@@ -82,6 +82,7 @@ app_ui = ui.page_fluid(
     ),
     ui.output_ui("tabset"),
     ui.include_js(Path(__file__).parent / "www" / "iframe-height.js"),
+    ui.include_js(Path(__file__).parent / "www" / "plotly.min.js"),
     ui.tags.footer(
         ui.tags.a(
             "京ICP备2026080251号-1",
@@ -132,7 +133,7 @@ def server(input, output, session):
             ui.nav_panel(
                 i18n("Energy intensity"),
                 ui.div(
-                    ui.output_plot("energy_intensity_plot", width="100%", height="460px"),
+                    ui.output_ui("energy_intensity_plotly"),
                     class_="plot-shell",
                 ),
                 ui.div(
@@ -203,11 +204,19 @@ def server(input, output, session):
         mpl.rcParams["font.family"] = get_font_family()
         return make_carbon_intensity_plot()
 
-    @render.plot(alt=i18n("Annual energy intensity reductions"))
-    def energy_intensity_plot():
+    @render.ui
+    def energy_intensity_plotly():
         set_language(lang())
-        mpl.rcParams["font.family"] = get_font_family()
-        return make_energy_intensity_plot()
+        fig = make_energy_intensity_plotly()
+        return ui.HTML(
+            fig.to_html(
+                full_html=False,
+                include_plotlyjs=False,
+                default_width="100%",
+                default_height="460px",
+                config={"displaylogo": False, "responsive": True},
+            )
+        )
 
     @render.plot(alt=i18n("Energy mix shares targets and realized values"))
     def energy_mix_shares_plot():

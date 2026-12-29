@@ -14,6 +14,9 @@ shiny run app.py --port 8000
 # Run an individual plot module standalone (no server)
 python -m "Visualisation_Energy Shares"
 
+# Preview the Plotly energy intensity plot standalone (writes an HTML file)
+python "Visualisation_Energy Intensity Plotly.py"
+
 # Test font rendering
 python -c "
 import matplotlib; matplotlib.use('Agg')
@@ -27,7 +30,7 @@ plt.rcParams['font.family'] = get_font_family()
 
 ## Architecture
 
-Shiny for Python app with six matplotlib-rendered plots comparing China's climate/energy targets against realized data. English/Chinese bilingual via URL query param (`?lang=CN`) or `LANGUAGE` env var.
+Shiny for Python app with six plots comparing China's climate/energy targets against realized data: five matplotlib-rendered and one interactive Plotly plot (energy intensity). English/Chinese bilingual via URL query param (`?lang=CN`) or `LANGUAGE` env var.
 
 ### Font rendering
 
@@ -44,7 +47,7 @@ Shiny for Python app with six matplotlib-rendered plots comparing China's climat
 
 ### Plot loading
 
-`app.py` dynamically imports five `Visualisation_*.py` modules via `importlib.util._load_plot_builder()`. Each exports a parameterless function returning `matplotlib.figure.Figure`. Targets are hardcoded in each plot module; realised values live in `realised_data.py` (still no CSV/JSON data files).
+`app.py` dynamically imports five `Visualisation_*.py` modules via `importlib.util._load_plot_builder()`. Each exports a parameterless function returning a figure; four return `matplotlib.figure.Figure`, the energy intensity module returns a `plotly.graph_objects.Figure` that is embedded via `fig.to_html()` inside a `@render.ui` (Shiny 1.7 has no `render.plotly`; `www/plotly.min.js`, copied from the plotly package, is included with `ui.include_js`). Targets are hardcoded in each plot module; realised values live in `realised_data.py` (still no CSV/JSON data files).
 
 Default selected tab: `i18n("Energy intensity")`.
 
@@ -65,8 +68,8 @@ Default selected tab: `i18n("Energy intensity")`.
 ## Gotchas
 
 - **`Visualisation_Forest coverage rate and stock volume.py` sets global `plt.rcParams` at module level** — this can affect plots rendered after it. It doesn't set `font.family` though, so that's inherited from `app.py`'s per-render setting.
-- **Redundant module name**: `carbon_energy_viz` is used as the import name for both carbon intensity and energy intensity plots. Safe because `importlib` caches loaded modules.
 - **Dead code**: `Visualisation_Forest coverage rate and stock volume.py` exports three functions but `app.py` only imports `make_forest_stock_plot`.
+- **Plotly rendering**: Shiny 1.7 has no `render.plotly`; the energy intensity figure is embedded as `fig.to_html(full_html=False, include_plotlyjs=False)` inside `@render.ui` — Shiny's `renderContent` uses jQuery `.html()`, which executes the inline `Plotly.newPlot` script. Keep `include_plotlyjs=False`; the library is served locally from `www/plotly.min.js` (no CDN, needed for China access). If `www/plotly.min.js` ever lags the installed plotly version, re-copy it from `plotly/package_data/plotly.min.js`.
 - **Installed capacity alignment**: targets split coal/gas separately; realized data combines them as "火电" (thermal). Hydro is **regular hydro (excl. pumped storage)** on both target and realized sides — realized regular hydro is derived by subtracting NEA/CEC pumped-storage figures from their hydro totals; pumped storage is listed separately. The 2025 target follows the 14th FYP Modern Energy System Plan; wind/solar had no official 2025 capacity targets, so the gap panel marks them "No target"; the scope notes live in the app-level Note under the plot (not in the figure).
 - **Energy Shares** is the only plot using `fig.tight_layout()`; others use `constrained_layout=True` in `subplots()`. It's also the only plot using `FontProperties` directly for the legend.
 - **Translation keys** may contain literal `\n` newlines and LaTeX math (`CO$_2$`). Keys with `{}` placeholders are resolved via `str.format()`.

@@ -71,9 +71,9 @@ def make_energy_intensity_plotly():
             text="<b>" + i18n("Energy intensity reduction") + "</b>",
             x=0.01,
             xanchor="left",
-            y=0.97,
+            y=1.0,
             yanchor="top",
-            font=dict(size=13),
+            font=dict(size=16),
         ),
         xaxis=dict(
             title=dict(text=i18n("Year"), font=dict(size=11)),
@@ -96,17 +96,17 @@ def make_energy_intensity_plotly():
         legend=dict(
             orientation="h",
             x=0.01,
-            y=1.08,
+            y=0.82,
             xanchor="left",
-            yanchor="bottom",
-            font=dict(size=10),
+            yanchor="top",
+            font=dict(size=12),
         ),
         hovermode="x unified",
         hoverlabel=dict(font=dict(family=font_family, size=12)),
         bargap=0.45,
         plot_bgcolor="white",
         paper_bgcolor="white",
-        margin=dict(l=56, r=16, t=66, b=52),
+        margin=dict(l=56, r=16, t=70, b=52),
     )
     return fig
 

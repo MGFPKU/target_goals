@@ -11,3 +11,7 @@ wheels/
 
 # Environment variables
 .env
+
+# Standalone plot previews and review documents (kept local only)
+*_preview.html
+Target_Tracker_Data_Review_*.docx

@@ -89,8 +89,8 @@ def make_energy_intensity_plotly():
             orientation="h",
             x=0.5,
             xanchor="center",
-            y=-0.15,
-            yanchor="bottom",
+            y=-0.14,
+            yanchor="top",
             font=dict(size=12),
         ),
         hovermode="x unified",
@@ -98,7 +98,7 @@ def make_energy_intensity_plotly():
         bargap=0.45,
         plot_bgcolor="white",
         paper_bgcolor="white",
-        margin=dict(l=56, r=16, t=16, b=95),
+        margin=dict(l=56, r=16, t=16, b=120),
     )
     return fig
 

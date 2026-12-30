@@ -34,7 +34,7 @@ data = [
     (2021, "non-fossil", "25 percent", 2030),
     (2024, "non-fossil", "18.9 percent", 2024),
     (2021, "non-fossil", "20 percent", 2025),
-    (2021, "non-fossil", "80 percent", 2060),
+    (2021, "non-fossil", "more than 80 percent", 2060),
     (2023, "non-fossil", "18.3 percent", 2023),
     (2024, "non-fossil", "more than 30 percent", 2035),
 ]
@@ -164,6 +164,19 @@ def make_energy_mix_shares_plotly():
     for fuel in fuel_order:
         y_values = df_pivot[fuel].reindex(target_years)
 
+        fuel_rows = df_sorted[df_sorted["Fuel"] == fuel]
+        hover_labels = []
+        for year in target_years:
+            rows = fuel_rows[fuel_rows["Target_Year"] == year]
+            if rows.empty:
+                hover_labels.append("")
+                continue
+            value = rows["Value"].iloc[-1]
+            if "more than" in rows["Targeted_Change"].iloc[-1].lower():
+                hover_labels.append(i18n("more than {value}%", value=f"{value:g}"))
+            else:
+                hover_labels.append(f"{value:g}%")
+
         fig.add_trace(
             go.Scatter(
                 x=x,
@@ -177,11 +190,11 @@ def make_energy_mix_shares_plotly():
                     color=colors[fuel],
                     line=dict(color="white", width=1.1),
                 ),
-                customdata=target_years,
+                customdata=list(zip(target_years, hover_labels)),
                 hovertemplate=i18n("Target")
                 + " "
                 + i18n(fuel)
-                + " (%{customdata}): %{y}%<extra></extra>",
+                + " (%{customdata[0]}): %{customdata[1]}<extra></extra>",
             )
         )
 

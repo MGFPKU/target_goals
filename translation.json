@@ -74,5 +74,6 @@
     "Pumped storage": "抽水蓄能",
     "No target": "未设目标",
     "The {fuel} target for {year} was revised down from {start}% to {end}%.": "{year}年{fuel}目标由{start}%下调为{end}%。",
-    "The {fuel} target for {year} was revised up from {start}% to {end}%.": "{year}年{fuel}目标由{start}%上调为{end}%。"
+    "The {fuel} target for {year} was revised up from {start}% to {end}%.": "{year}年{fuel}目标由{start}%上调为{end}%。",
+    "more than {value}%": "{value}%以上"
 }

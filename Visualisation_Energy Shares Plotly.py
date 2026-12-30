@@ -121,9 +121,9 @@ fuel_order = ["Coal", "Gas", "Non-fossil"]
 GRID_COLOR = "#BEBEBE"
 REVISION_ARROW_COLOR = "#202020"
 
-# Pull the arrowhead tip away from the dot by this many y-units so the
-# triangle does not cover the marker (dot radius is ~2 units at plot scale).
-ARROW_TIP_GAP = 2.8
+# Distance from the dot centre to the triangle apex, in y-units, so the
+# marker does not cover the dot (dot radius is ~2.3 units at plot scale).
+REVISION_MARK_OFFSET = 3.6
 
 
 def make_energy_mix_shares_plotly():
@@ -185,8 +185,13 @@ def make_energy_mix_shares_plotly():
         )
 
     # --------------------------------------------------------
-    # 6. Revised targets as arrows
+    # 6. Revised targets as triangle markers
     # --------------------------------------------------------
+
+    revision_mark_x = []
+    revision_mark_y = []
+    revision_mark_symbols = []
+    revision_mark_hover = []
 
     for fuel in fuel_order:
         for i, year in enumerate(target_years):
@@ -205,37 +210,44 @@ def make_energy_mix_shares_plotly():
 
                     direction_key = "up" if end_value > start_value else "down"
                     toward_tail = 1 if start_value > end_value else -1
-                    tip_value = end_value + ARROW_TIP_GAP * toward_tail
-                    hover_text = i18n(
-                        "In {year}, the {fuel} target was revised "
-                        + direction_key
-                        + " from {start}% to {end}%.",
-                        year=year,
-                        fuel=i18n(fuel),
-                        start=f"{start_value:g}",
-                        end=f"{end_value:g}",
+
+                    revision_mark_x.append(x[i])
+                    revision_mark_y.append(
+                        end_value + REVISION_MARK_OFFSET * toward_tail
+                    )
+                    revision_mark_symbols.append(
+                        "triangle-up" if direction_key == "up" else "triangle-down"
+                    )
+                    revision_mark_hover.append(
+                        i18n(
+                            "In {year}, the {fuel} target was revised "
+                            + direction_key
+                            + " from {start}% to {end}%.",
+                            year=year,
+                            fuel=i18n(fuel),
+                            start=f"{start_value:g}",
+                            end=f"{end_value:g}",
+                        )
                     )
 
-                    fig.add_annotation(
-                        x=x[i],
-                        y=tip_value,
-                        ax=x[i],
-                        ay=start_value,
-                        xref="x",
-                        yref="y",
-                        axref="x",
-                        ayref="y",
-                        showarrow=True,
-                        arrowhead=2,
-                        arrowsize=1.2,
-                        arrowwidth=1.7,
-                        arrowcolor=REVISION_ARROW_COLOR,
-                        hovertext=hover_text,
-                        hoverlabel=dict(
-                            bgcolor="white",
-                            font=dict(family=font_family, size=12),
-                        ),
-                    )
+    fig.add_trace(
+        go.Scatter(
+            x=revision_mark_x,
+            y=revision_mark_y,
+            mode="markers",
+            name=i18n("Revised target"),
+            legend="legend2",
+            legendgroup="Revised target",
+            showlegend=False,
+            marker=dict(
+                size=7,
+                color=REVISION_ARROW_COLOR,
+                symbol=revision_mark_symbols,
+            ),
+            customdata=revision_mark_hover,
+            hovertemplate="%{customdata}<extra></extra>",
+        )
+    )
 
     # --------------------------------------------------------
     # 7. Axis styling
@@ -270,7 +282,7 @@ def make_energy_mix_shares_plotly():
             orientation="h",
             x=0.5,
             xanchor="center",
-            y=-0.12,
+            y=-0.18,
             yanchor="top",
             font=dict(size=14),
         ),
@@ -325,8 +337,9 @@ def make_energy_mix_shares_plotly():
             y=[None],
             name=i18n("Revised target"),
             legend="legend2",
+            legendgroup="Revised target",
             mode="markers",
-            marker=dict(symbol="arrow", size=16, color=REVISION_ARROW_COLOR),
+            marker=dict(symbol="triangle-down", size=13, color=REVISION_ARROW_COLOR),
             hoverinfo="skip",
         )
     )

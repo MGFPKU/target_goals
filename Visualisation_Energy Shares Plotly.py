@@ -121,9 +121,10 @@ fuel_order = ["Coal", "Gas", "Non-fossil"]
 GRID_COLOR = "#BEBEBE"
 REVISION_ARROW_COLOR = "#202020"
 
-# Distance from the dot centre to the triangle apex, in y-units, so the
-# marker does not cover the dot (dot radius is ~2.3 units at plot scale).
-REVISION_MARK_OFFSET = 3.6
+# Distance from the dot centre to the marker centre, in y-units: with a
+# 9px triangle the apex lands ~3.6 units from the dot centre, clear of the
+# dot (radius ~2.3 units at plot scale).
+REVISION_MARK_OFFSET = 4.9
 
 
 def make_energy_mix_shares_plotly():
@@ -220,11 +221,11 @@ def make_energy_mix_shares_plotly():
                     )
                     revision_mark_hover.append(
                         i18n(
-                            "In {year}, the {fuel} target was revised "
+                            "The {fuel} target for {year} was revised "
                             + direction_key
                             + " from {start}% to {end}%.",
                             year=year,
-                            fuel=i18n(fuel),
+                            fuel=i18n(fuel).lower(),
                             start=f"{start_value:g}",
                             end=f"{end_value:g}",
                         )
@@ -240,7 +241,7 @@ def make_energy_mix_shares_plotly():
             legendgroup="Revised target",
             showlegend=False,
             marker=dict(
-                size=7,
+                size=9,
                 color=REVISION_ARROW_COLOR,
                 symbol=revision_mark_symbols,
             ),

@@ -2,10 +2,9 @@ import importlib.util
 import os
 from pathlib import Path
 
-import matplotlib as mpl
 from shiny import App, reactive, render, ui
 
-from i18n import i18n, get_font_family, set_language
+from i18n import i18n, set_language
 
 
 def _load_plot_builder(module_name, script_name, function_name):
@@ -17,31 +16,43 @@ def _load_plot_builder(module_name, script_name, function_name):
     return getattr(module, function_name)
 
 
-make_carbon_intensity_plot = _load_plot_builder(
-    "annual_carbon_intensity_viz",
-    "Visualisation_Annual Carbon Intensity Reductions.py",
-    "make_carbon_intensity_plot",
+make_carbon_intensity_plotly = _load_plot_builder(
+    "annual_carbon_intensity_viz_plotly",
+    "Visualisation_Annual Carbon Intensity Plotly.py",
+    "make_carbon_intensity_plotly",
 )
 make_energy_intensity_plotly = _load_plot_builder(
     "annual_energy_intensity_viz_plotly",
     "Visualisation_Energy Intensity Plotly.py",
     "make_energy_intensity_plotly",
 )
-make_energy_mix_shares_plot = _load_plot_builder(
-    "energy_shares_viz",
-    "Visualisation_Energy Shares.py",
-    "make_energy_mix_shares_plot",
+make_energy_mix_shares_plotly = _load_plot_builder(
+    "energy_shares_viz_plotly",
+    "Visualisation_Energy Shares Plotly.py",
+    "make_energy_mix_shares_plotly",
 )
-make_installed_capacity_plot = _load_plot_builder(
-    "installed_capacity_viz",
-    "Visualisation_Installed Capacity.py",
-    "make_installed_capacity_plot",
+make_installed_capacity_plotly = _load_plot_builder(
+    "installed_capacity_viz_plotly",
+    "Visualisation_Installed Capacity Plotly.py",
+    "make_installed_capacity_plotly",
 )
-make_forest_stock_plot = _load_plot_builder(
-    "forest_viz",
-    "Visualisation_Forest coverage rate and stock volume.py",
-    "make_forest_stock_plot",
+make_forest_stock_plotly = _load_plot_builder(
+    "forest_viz_plotly",
+    "Visualisation_Forest stock volume Plotly.py",
+    "make_forest_stock_plotly",
 )
+
+
+def _plotly_html(fig, height):
+    return ui.HTML(
+        fig.to_html(
+            full_html=False,
+            include_plotlyjs=False,
+            default_width="100%",
+            default_height=height,
+            config={"displaylogo": False, "responsive": True},
+        )
+    )
 
 app_ui = ui.page_fluid(
     ui.tags.style(
@@ -117,7 +128,7 @@ def server(input, output, session):
             ui.nav_panel(
                 i18n("Carbon intensity"),
                 ui.div(
-                    ui.output_plot("carbon_intensity_plot", width="100%", height="460px"),
+                    ui.output_ui("carbon_intensity_plotly"),
                     class_="plot-shell",
                 ),
                 ui.div(
@@ -149,7 +160,7 @@ def server(input, output, session):
             ui.nav_panel(
                 i18n("Energy mix shares"),
                 ui.div(
-                    ui.output_plot("energy_mix_shares_plot", width="100%", height="500px"),
+                    ui.output_ui("energy_mix_shares_plotly"),
                     class_="plot-shell",
                 ),
                 ui.div(
@@ -165,7 +176,7 @@ def server(input, output, session):
             ui.nav_panel(
                 i18n("Installed power generation capacity"),
                 ui.div(
-                    ui.output_plot("installed_capacity_plot", width="1000px", height="800px"),
+                    ui.output_ui("installed_capacity_plotly"),
                     class_="plot-shell",
                 ),
                 ui.div(
@@ -181,7 +192,7 @@ def server(input, output, session):
             ui.nav_panel(
                 i18n("Forest stock volume"),
                 ui.div(
-                    ui.output_plot("forest_stock_plot", width="100%", height="430px"),
+                    ui.output_ui("forest_stock_plotly"),
                     class_="plot-shell",
                 ),
                 ui.div(
@@ -198,45 +209,30 @@ def server(input, output, session):
             selected=i18n("Energy intensity"),
         )
 
-    @render.plot(alt=i18n("Annual carbon intensity reductions"))
-    def carbon_intensity_plot():
+    @render.ui
+    def carbon_intensity_plotly():
         set_language(lang())
-        mpl.rcParams["font.family"] = get_font_family()
-        return make_carbon_intensity_plot()
+        return _plotly_html(make_carbon_intensity_plotly(), "460px")
 
     @render.ui
     def energy_intensity_plotly():
         set_language(lang())
-        fig = make_energy_intensity_plotly()
-        return ui.HTML(
-            fig.to_html(
-                full_html=False,
-                include_plotlyjs=False,
-                default_width="100%",
-                default_height="460px",
-                config={"displaylogo": False, "responsive": True},
-            )
-        )
+        return _plotly_html(make_energy_intensity_plotly(), "460px")
 
-    @render.plot(alt=i18n("Energy mix shares targets and realized values"))
-    def energy_mix_shares_plot():
+    @render.ui
+    def energy_mix_shares_plotly():
         set_language(lang())
-        mpl.rcParams["font.family"] = get_font_family()
-        return make_energy_mix_shares_plot()
+        return _plotly_html(make_energy_mix_shares_plotly(), "500px")
 
-    @render.plot(
-        alt=i18n("Installed capacity targets, realized values, and achievement gaps")
-    )
-    def installed_capacity_plot():
+    @render.ui
+    def installed_capacity_plotly():
         set_language(lang())
-        mpl.rcParams["font.family"] = get_font_family()
-        return make_installed_capacity_plot()
+        return _plotly_html(make_installed_capacity_plotly(), "880px")
 
-    @render.plot(alt=i18n("Forest stock volume targets versus achieved values"))
-    def forest_stock_plot():
+    @render.ui
+    def forest_stock_plotly():
         set_language(lang())
-        mpl.rcParams["font.family"] = get_font_family()
-        return make_forest_stock_plot()
+        return _plotly_html(make_forest_stock_plotly(), "430px")
 
 
 app = App(app_ui, server)

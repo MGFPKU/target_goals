@@ -236,7 +236,7 @@ def make_energy_mix_shares_plotly():
                         i18n(
                             "The {fuel} target for {year} was revised "
                             + direction_key
-                            + " from {start}% to {end}%.",
+                            + " from {start}% to {end}%",
                             year=year,
                             fuel=i18n(fuel).lower(),
                             start=f"{start_value:g}",

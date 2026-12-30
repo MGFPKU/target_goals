@@ -140,13 +140,13 @@ def make_energy_mix_shares_plotly():
             go.Scatter(
                 x=realised_subset["x"],
                 y=realised_subset[fuel],
-                name=fuel,
+                name=i18n(fuel),
                 mode="lines",
                 line=dict(color=colors[fuel], width=2.1),
                 customdata=realised_subset["Year"],
                 hovertemplate=i18n("Realised")
                 + " "
-                + fuel
+                + i18n(fuel)
                 + " (%{customdata}): %{y}%<extra></extra>",
             )
         )
@@ -162,7 +162,7 @@ def make_energy_mix_shares_plotly():
             go.Scatter(
                 x=x,
                 y=y_values,
-                name=fuel,
+                name=i18n(fuel),
                 mode="markers",
                 marker=dict(
                     size=16,
@@ -172,7 +172,7 @@ def make_energy_mix_shares_plotly():
                 customdata=target_years,
                 hovertemplate=i18n("Target")
                 + " "
-                + fuel
+                + i18n(fuel)
                 + " (%{customdata}): %{y}%<extra></extra>",
             )
         )
@@ -198,9 +198,9 @@ def make_energy_mix_shares_plotly():
 
                     fig.add_annotation(
                         x=x[i],
-                        y=start_value,
+                        y=end_value,
                         ax=x[i],
-                        ay=end_value,
+                        ay=start_value,
                         xref="x",
                         yref="y",
                         axref="x",

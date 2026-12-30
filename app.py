@@ -133,7 +133,7 @@ def server(input, output, session):
                 ),
                 ui.div(
                     ui.p(
-                        i18n("Note: Data are shown only for years in which they were reported in official sources.")
+                        i18n("Note: Some indicators lack officially disclosed data for some years, and are therefore missing.")
                     ),
                     ui.p(
                         i18n("Sources: Target data is from the Target Tracker; realised data from Statistical Communiques of the PRC, State Council Reports on the Work of the Government, Reports on the Implementation of the Plans for Economic and Social Development, and China's Policies and Actions on Climate Change Annual Reports.")
@@ -149,7 +149,7 @@ def server(input, output, session):
                 ),
                 ui.div(
                     ui.p(
-                        i18n("Note: Data are shown only for years in which they were reported in official sources.")
+                        i18n("Note: Some indicators lack officially disclosed data for some years, and are therefore missing.")
                     ),
                     ui.p(
                         i18n("Sources: Target data is from the Target Tracker; realised data from Statistical Communiques of the PRC, State Council Reports on the Work of the Government, Reports on the Implementation of the Plans for Economic and Social Development, and China's Policies and Actions on Climate Change Annual Reports.")
@@ -165,7 +165,7 @@ def server(input, output, session):
                 ),
                 ui.div(
                     ui.p(
-                        i18n("Note: Data are shown only for years in which they were reported in official sources. Non-fossil refers to the energy consumption from hydropower, nuclear power, wind power, solar power, biomass energy, and geothermal energy.")
+                        i18n("Note: Data are shown only for years with official disclosures. Non-fossil refers to the energy consumption from hydropower, nuclear power, wind power, solar power, biomass energy, and geothermal energy.")
                     ),
                     ui.p(
                         i18n("Source: Target data is from the Target Tracker; the realized data is from official Chinese policy documents and national statistics.")

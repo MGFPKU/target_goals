@@ -71,6 +71,7 @@ def make_carbon_intensity_plotly():
             title=dict(text=i18n("Year"), font=dict(size=14)),
             tickmode="linear",
             dtick=1,
+            range=[2010.4, 2026.6],
             linecolor="#555555",
             linewidth=0.8,
         ),

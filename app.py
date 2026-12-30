@@ -222,7 +222,7 @@ def server(input, output, session):
     @render.ui
     def energy_mix_shares_plotly():
         set_language(lang())
-        return _plotly_html(make_energy_mix_shares_plotly(), "500px")
+        return _plotly_html(make_energy_mix_shares_plotly(), "550px")
 
     @render.ui
     def installed_capacity_plotly():

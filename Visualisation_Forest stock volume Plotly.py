@@ -47,17 +47,15 @@ def make_forest_stock_plotly():
             x=stock_years,
             y=stock_vals,
             name=i18n("Target"),
-            mode="lines+markers+text",
-            text=stock_labels,
-            textposition="middle right",
-            textfont=dict(size=12, color=TARGET_COLOR),
+            mode="lines+markers",
+            customdata=stock_labels,
             line=dict(color=TARGET_COLOR, width=2.1, dash="dash"),
             marker=dict(
                 size=13,
                 color="white",
                 line=dict(color=TARGET_COLOR, width=1.4),
             ),
-            hovertemplate=i18n("Target") + " (%{x}): %{y}<extra></extra>",
+            hovertemplate=i18n("Target") + " (%{x}): %{customdata}<extra></extra>",
         )
     )
     fig.add_trace(
@@ -65,17 +63,15 @@ def make_forest_stock_plotly():
             x=stock_ach_years,
             y=stock_ach_vals,
             name=i18n("Realized"),
-            mode="lines+markers+text",
-            text=stock_ach_labels,
-            textposition="top right",
-            textfont=dict(size=12, color=ACHIEVED_COLOR),
+            mode="lines+markers",
+            customdata=stock_ach_labels,
             line=dict(color=ACHIEVED_COLOR, width=2.0),
             marker=dict(
                 size=12,
                 color=ACHIEVED_COLOR,
                 line=dict(color="white", width=0.8),
             ),
-            hovertemplate=i18n("Realized") + " (%{x}): %{y}<extra></extra>",
+            hovertemplate=i18n("Realized") + " (%{x}): %{customdata}<extra></extra>",
         )
     )
 

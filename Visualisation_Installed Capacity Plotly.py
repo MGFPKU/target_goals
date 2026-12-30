@@ -163,7 +163,7 @@ def make_installed_capacity_plotly():
             xanchor="center",
             yanchor="bottom",
             showarrow=False,
-            font=dict(size=10, color="#333333"),
+            font=dict(size=14, color="#333333"),
         )
 
     for year, values in ACHIEVED_DATA.items():
@@ -187,7 +187,7 @@ def make_installed_capacity_plotly():
             xanchor="center",
             yanchor="bottom",
             showarrow=False,
-            font=dict(size=10, color="#333333"),
+            font=dict(size=14, color="#333333"),
         )
 
     # --------------------------------------------------------
@@ -247,13 +247,13 @@ def make_installed_capacity_plotly():
                 i18n("Solar"),
                 i18n("Pumped\nstorage").replace("\n", "<br>"),
             ],
-            tickfont=dict(size=9),
+            tickfont=dict(size=14),
             range=[-0.5, len(OVERLAP_TECH) - 0.5],
             linecolor="#555555",
             linewidth=0.8,
         )
         fig.layout[yaxis].update(
-            title=dict(text=i18n("GW"), font=dict(size=10)),
+            title=dict(text=i18n("GW"), font=dict(size=14)),
             range=y_range,
             zeroline=True,
             zerolinecolor="black",
@@ -273,7 +273,7 @@ def make_installed_capacity_plotly():
             yanchor="bottom",
             text=i18n("Target achievement gap ({})", year),
             showarrow=False,
-            font=dict(size=11, color="#000000"),
+            font=dict(size=14, color="#000000"),
         )
 
     # --------------------------------------------------------
@@ -301,7 +301,7 @@ def make_installed_capacity_plotly():
         col=1,
     )
     fig.update_yaxes(
-        title=dict(text=i18n("Installed capacity (GW)"), font=dict(size=11)),
+        title=dict(text=i18n("Installed capacity (GW)"), font=dict(size=14)),
         range=[0, max(max_target, max_achieved) + 400],
         gridcolor="rgba(0, 0, 0, 0.35)",
         griddash="dash",
@@ -315,14 +315,14 @@ def make_installed_capacity_plotly():
 
     fig.update_layout(
         barmode="stack",
-        font=dict(family=font_family, size=10),
+        font=dict(family=font_family, size=14),
         legend=dict(
             orientation="h",
             x=0.5,
             xanchor="center",
             y=-0.08,
             yanchor="top",
-            font=dict(size=10),
+            font=dict(size=14),
         ),
         hoverlabel=dict(font=dict(family=font_family, size=12)),
         plot_bgcolor="white",

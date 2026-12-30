@@ -57,7 +57,7 @@ def make_forest_stock_plotly():
                 color="white",
                 line=dict(color=TARGET_COLOR, width=1.4),
             ),
-            hovertemplate="%{x}: %{y}<extra></extra>",
+            hovertemplate=i18n("Target") + " (%{x}): %{y}<extra></extra>",
         )
     )
     fig.add_trace(
@@ -75,14 +75,14 @@ def make_forest_stock_plotly():
                 color=ACHIEVED_COLOR,
                 line=dict(color="white", width=0.8),
             ),
-            hovertemplate="%{x}: %{y}<extra></extra>",
+            hovertemplate=i18n("Realized") + " (%{x}): %{y}<extra></extra>",
         )
     )
 
     fig.update_layout(
-        font=dict(family=font_family, size=10),
+        font=dict(family=font_family, size=14),
         xaxis=dict(
-            title=dict(text=i18n("Year"), font=dict(size=11)),
+            title=dict(text=i18n("Year"), font=dict(size=14)),
             tickmode="array",
             tickvals=[2015, 2020, 2025, 2030, 2035],
             gridcolor="rgba(0.8, 0.8, 0.8, 0.2)",
@@ -94,7 +94,7 @@ def make_forest_stock_plotly():
         ),
         yaxis=dict(
             title=dict(
-                text=i18n("Forest stock volume (billion m³)"), font=dict(size=11)
+                text=i18n("Forest stock volume (billion m³)"), font=dict(size=14)
             ),
             range=[13.5, 24.8],
             tickmode="array",
@@ -112,7 +112,7 @@ def make_forest_stock_plotly():
             xanchor="center",
             y=-0.16,
             yanchor="top",
-            font=dict(size=12),
+            font=dict(size=14),
         ),
         hovermode="closest",
         hoverlabel=dict(font=dict(family=font_family, size=12)),

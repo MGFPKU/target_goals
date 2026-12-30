@@ -217,9 +217,9 @@ def make_energy_mix_shares_plotly():
     # --------------------------------------------------------
 
     fig.update_layout(
-        font=dict(family=font_family, size=10),
+        font=dict(family=font_family, size=14),
         xaxis=dict(
-            title=dict(text=i18n("Target year"), font=dict(size=11)),
+            title=dict(text=i18n("Target year"), font=dict(size=14)),
             tickmode="array",
             tickvals=list(x),
             ticktext=[str(year) for year in target_years],
@@ -230,7 +230,7 @@ def make_energy_mix_shares_plotly():
         yaxis=dict(
             title=dict(
                 text=i18n("Share of primary energy consumption (%)"),
-                font=dict(size=11),
+                font=dict(size=14),
             ),
             range=[0, 90],
             dtick=10,
@@ -247,7 +247,7 @@ def make_energy_mix_shares_plotly():
             xanchor="center",
             y=-0.18,
             yanchor="top",
-            font=dict(size=11),
+            font=dict(size=14),
         ),
         hovermode="closest",
         hoverlabel=dict(font=dict(family=font_family, size=12)),

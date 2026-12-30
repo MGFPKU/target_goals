@@ -66,16 +66,16 @@ def make_carbon_intensity_plotly():
     )
 
     fig.update_layout(
-        font=dict(family=font_family, size=10),
+        font=dict(family=font_family, size=14),
         xaxis=dict(
-            title=dict(text=i18n("Year"), font=dict(size=11)),
+            title=dict(text=i18n("Year"), font=dict(size=14)),
             tickmode="linear",
             dtick=1,
             linecolor="#555555",
             linewidth=0.8,
         ),
         yaxis=dict(
-            title=dict(text=i18n("Annual reduction (%)"), font=dict(size=11)),
+            title=dict(text=i18n("Annual reduction (%)"), font=dict(size=14)),
             range=[0, 7.2],
             dtick=1,
             gridcolor=GRID_COLOR,
@@ -91,7 +91,7 @@ def make_carbon_intensity_plotly():
             xanchor="center",
             y=-0.14,
             yanchor="top",
-            font=dict(size=12),
+            font=dict(size=14),
         ),
         hovermode="x unified",
         hoverlabel=dict(font=dict(family=font_family, size=12)),

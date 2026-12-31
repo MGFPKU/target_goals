@@ -55,6 +55,7 @@ def make_energy_intensity_plotly():
             marker=dict(
                 color=REALISED_COLOR,
                 line=dict(color=BAR_EDGE_COLOR, width=0.8),
+                opacity=[1 if pd.notna(v) else 0 for v in PLOT_DATA["realised"]],
             ),
             hovertemplate=i18n("Realised reduction") + ": %{customdata}<extra></extra>",
         )

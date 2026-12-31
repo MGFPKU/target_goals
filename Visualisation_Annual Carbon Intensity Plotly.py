@@ -34,34 +34,45 @@ TARGET_EDGE_COLOR = "#2F2F2F"
 GRID_COLOR = "#C7C7C7"
 
 
+def _hover_labels(values):
+    na_label = i18n("N/A")
+    return [f"{v:g}%" if pd.notna(v) else na_label for v in values]
+
+
 def make_carbon_intensity_plotly():
     font_family = get_font_family()
+
+    target_hover = _hover_labels(PLOT_DATA["target"])
+    realised_hover = _hover_labels(PLOT_DATA["realised"])
 
     fig = go.Figure()
     fig.add_trace(
         go.Bar(
             x=PLOT_DATA["year"],
-            y=PLOT_DATA["realised"],
+            y=PLOT_DATA["realised"].fillna(0),
+            customdata=realised_hover,
             name=i18n("Realised reduction"),
             marker=dict(
                 color=REALISED_COLOR,
                 line=dict(color=BAR_EDGE_COLOR, width=0.8),
             ),
-            hovertemplate=i18n("Realised reduction") + ": %{y}%<extra></extra>",
+            hovertemplate=i18n("Realised reduction") + ": %{customdata}<extra></extra>",
         )
     )
     fig.add_trace(
         go.Scatter(
             x=PLOT_DATA["year"],
-            y=PLOT_DATA["target"],
+            y=PLOT_DATA["target"].fillna(0),
+            customdata=target_hover,
             name=i18n("Target reduction"),
             mode="markers",
             marker=dict(
                 size=14,
                 color="white",
                 line=dict(color=TARGET_EDGE_COLOR, width=1.4),
+                opacity=[1 if pd.notna(v) else 0 for v in PLOT_DATA["target"]],
             ),
-            hovertemplate=i18n("Target reduction") + ": %{y}%<extra></extra>",
+            hovertemplate=i18n("Target reduction") + ": %{customdata}<extra></extra>",
         )
     )
 
